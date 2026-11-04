@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>MyShop - Customer Registration</title>
+    <link rel="stylesheet" href="my css/style.css">
+</head>
+<body>
+
+    <header id="top-bar">
+        <span class="brand">MyShop</span>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="register.html" class="active">Register</a>
+            <a href="#">Products</a>
+            <a href="#">Contact</a>
+            <a href="#">Log in</a>
+        </nav>
+    </header>
+
+    <main class="register-page">
+        <div class="register-layout">
+
+            <section class="form-panel">
+                <h1 class="form-heading">Create your account</h1>
+                <p class="form-sub">Fill in your details below. All fields are required except date of birth.</p>
+
+                <form method="post" id="registration-form">
+                    <div class="form-grid">
+
+                        <div class="field full">
+                            <label for="fullname">Full Name</label>
+                            <input type="text" name="fullname" id="fullname" placeholder="e.g. Rahim Uddin" >
+                        </div>
+
+                        <div class="field">
+                            <label for="email">Email</label>
+                            <input type="email" name="email" id="email" placeholder="you@example.com" >
+                        </div>
+
+                        <div class="field">
+                            <label for="pnumber">Phone Number</label>
+                            <input type="text" name="pnumber" id="pnumber" placeholder="01XXXXXXXXX" >
+                        </div>
+
+                        <div class="field">
+                            <label for="pword">Password</label>
+                            <input type="password" name="pword" id="pword" placeholder="Create a password" >
+                        </div>
+
+                        <div class="field">
+                            <label for="cpword">Confirm Password</label>
+                            <input type="password" name="cpword" id="cpword" placeholder="Repeat password" >
+                        </div>
+
+                        <div class="field">
+                            <label for="dob">Date of Birth</label>
+                            <input type="date" name="dob" id="dob">
+                        </div>
+
+                        <div class="field">
+                            <label for="city">City</label>
+                            <select name="city" id="city" class="select">
+                                <option value="dhaka">Dhaka</option>
+                                <option value="chittagong">Chittagong</option>
+                                <option value="cumilla">Cumilla</option>
+                                <option value="rajshahi">Rajshahi</option>
+                                <option value="bogura">Bogura</option>
+                                <option value="sylhet">Sylhet</option>
+                                <option value="rangpur">Rangpur</option>
+                            </select>
+                        </div>
+
+                        <div class="field full">
+                            <span class="field-title">Gender</span>
+                            <div class="choice-row">
+                                <label class="pill"><input type="radio" name="gender" value="male"> Male</label>
+                                <label class="pill"><input type="radio" name="gender" value="female"> Female</label>
+                                <label class="pill"><input type="radio" name="gender" value="others"> Others</label>
+                            </div>
+                        </div>
+
+                        <div class="field full">
+                            <label for="address">Address</label>
+                            <textarea name="address" id="address" rows="3" placeholder="House, road, area"></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="terms">
+                        <label><input type="checkbox" name="terms" required> I agree to the terms and conditions.</label>
+                    </div>
+
+                    <div class="actions">
+                        <input type="submit" value="Create Account" class="btn btn-primary" id="register-btn">
+                        <input type="reset" value="Cancel" class="btn btn-secondary">
+                    </div>
+
+                    <p class="form-note">Already have an account? <a href="#">Sign in</a></p>
+                </form>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">&copy; 2026 MyShop. All rights reserved.</footer>
+
+</body>
+</html>

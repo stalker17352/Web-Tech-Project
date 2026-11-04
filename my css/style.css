@@ -1,0 +1,254 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+    color: #222;
+    background: linear-gradient(135deg, #d6f0ec 0%, #fff3d1 100%);
+}
+
+h1, h2 {
+    margin: 0 0 10px;
+}
+
+a {
+    color: #14625b;
+    text-decoration: none;
+}
+
+/* Header (ID selector) */
+#top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background: linear-gradient(90deg, #0c3b37, #1a7f74);
+    border-bottom: 4px solid #f2a900;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+.brand {
+    font-size: 1.8rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #ffffff;
+}
+
+/* Navigation */
+.nav-links {
+    display: flex;
+    gap: 8px;
+}
+
+.nav-links a {
+    padding: 8px 18px;
+    color: #cfe3e0;
+    border-radius: 20px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.nav-links a:hover {
+    background-color: #14625b;
+    color: #ffffff;
+}
+
+.nav-links a.active {
+    background-color: #f2a900;
+    color: #0c3b37;
+    font-weight: bold;
+}
+
+/* Page layout */
+.register-page {
+    padding: 40px 5%;
+    background: linear-gradient(135deg, #1a7f74 0%, #5cc4b4 50%, #ffd166 100%);
+}
+
+.register-layout {
+    max-width: 700px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    border-top: 6px solid #1a7f74;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+}
+
+/* Form panel */
+.form-panel {
+    padding: 40px;
+}
+
+.form-heading {
+    font-size: 1.8rem;
+    color: #14625b;
+}
+
+.form-sub {
+    margin: 0 0 20px;
+    color: #666;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px 20px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+/* Labels */
+label,
+.field-title {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #0c3b37;
+}
+
+/* Input fields */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+.select,
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 0.95rem;
+    background-color: #f1faf8;
+    border: 1px solid #a9d3cd;
+    border-radius: 6px;
+    transition: border-color 0.3s, box-shadow 0.3s, background-color 0.3s;
+}
+
+textarea {
+    resize: vertical;
+    overflow: auto;
+}
+
+input:hover,
+.select:hover,
+textarea:hover {
+    border-color: #14625b;
+}
+
+input:focus,
+.select:focus,
+textarea:focus {
+    outline: none;
+    background-color: #ffffff;
+    border-color: #14625b;
+    box-shadow: 0 0 0 3px rgba(20, 98, 91, 0.2);
+}
+
+/* Gender options */
+.choice-row {
+    display: flex;
+    gap: 10px;
+}
+
+.pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 16px;
+    font-weight: normal;
+    cursor: pointer;
+    background-color: #fff8e1;
+    border: 1px solid #f2c94c;
+    border-radius: 20px;
+    transition: background-color 0.3s;
+}
+
+.pill:hover {
+    background-color: #ffe9a8;
+}
+
+/* Radio and checkbox colour */
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: #1a7f74;
+}
+
+/* Terms */
+.terms {
+    margin: 20px 0 5px;
+}
+
+.terms label {
+    font-weight: normal;
+}
+
+/* Buttons */
+.actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.btn {
+    padding: 11px 26px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.btn-primary {
+    background: linear-gradient(90deg, #f2a900, #ff8c2e);
+    color: #0c3b37;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(90deg, #ffbf2e, #ffa04d);
+}
+
+.btn-secondary {
+    background-color: #ffffff;
+    color: #14625b;
+    border-color: #14625b;
+}
+
+.btn-secondary:hover {
+    background-color: #14625b;
+    color: #ffffff;
+}
+
+#register-btn {
+    min-width: 10em;
+}
+
+.form-note {
+    margin: 20px 0 0;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.form-note a:hover {
+    text-decoration: underline;
+}
+
+/* Footer */
+.site-footer {
+    padding: 18px;
+    text-align: center;
+    font-size: 0.875rem;
+    color: #cfe3e0;
+    background: linear-gradient(90deg, #0c3b37, #1a7f74);
+}
