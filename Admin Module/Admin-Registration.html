@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html>
 
 <head>
     <title>Admin Registration</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="Javascript/scriptvalidation.js" defer></script>
 </head>
 
 <body>
@@ -17,7 +19,8 @@
     </nav>
     <hr>
 
-    <form action="#" method="post">
+    <form id="registrationForm" action="#" method="post"
+          enctype="multipart/form-data" novalidate>
 
         <fieldset>
             <legend>Account Information</legend>
@@ -25,16 +28,24 @@
             <table cellpadding="5">
                 <tr>
                     <td><label for="adminid">Admin ID:</label></td>
-                    <td><input type="text" id="adminid" name="adminid"
-                    ></td>
+                    <td>
+                        <input type="text" id="adminid" name="adminid">
+                        <span id="adminidError"></span>
+                    </td>
 
                     <td><label for="password">Password:</label></td>
-                    <td><input type="password" id="password" name="password" ></td>
+                    <td>
+                        <input type="password" id="password" name="password">
+                        <span id="passwordError"></span>
+                    </td>
                 </tr>
 
                 <tr>
                     <td><label for="confirm">Confirm Password:</label></td>
-                    <td><input type="password" id="confirm" name="confirm"></td>
+                    <td>
+                        <input type="password" id="confirm" name="confirm">
+                        <span id="confirmError"></span>
+                    </td>
                 </tr>
             </table>
         </fieldset>
@@ -47,18 +58,31 @@
             <table cellpadding="5">
                 <tr>
                     <td><label for="fullname">Full Name:</label></td>
-                    <td><input type="text" id="fullname" name="fullname"></td>
+                    <td>
+                        <input type="text" id="fullname" name="fullname">
+                        <span id="fullnameError"></span>
+                    </td>
 
                     <td><label for="email">Email:</label></td>
-                    <td><input type="email" id="email" name="email" ></td>
+                    <td>
+                        <input type="email" id="email" name="email">
+                        <span id="emailError"></span>
+                    </td>
                 </tr>
 
                 <tr>
                     <td><label for="phone">Phone Number:</label></td>
-                    <td><input type="tel" id="phone" name="phone"></td>
+                    <td>
+                        <input type="tel" id="phone" name="phone">
+                        <span id="phoneError"></span>
+                    </td>
 
                     <td><label for="address">Address:</label></td>
-                    <td><textarea id="address" name="address" rows="2" cols="20"></textarea></td>
+                    <td>
+                        <textarea id="address" name="address"
+                                  rows="2" cols="20"></textarea>
+                        <span id="addressError"></span>
+                    </td>
                 </tr>
             </table>
         </fieldset>
@@ -79,21 +103,21 @@
 
             <input type="radio" id="exp0" name="experience" value="0">
             <label for="exp0">No Experience</label>
-
             <br>
 
             <input type="radio" id="exp1" name="experience" value="1-2">
             <label for="exp1">1-2 Years</label>
-
             <br>
 
             <input type="radio" id="exp2" name="experience" value="3-5">
             <label for="exp2">3-5 Years</label>
-
             <br>
 
             <input type="radio" id="exp3" name="experience" value="5+">
             <label for="exp3">More than 5 Years</label>
+
+            <br>
+            <span id="experienceError"></span>
 
             <br><br>
 
@@ -102,21 +126,21 @@
 
             <input type="checkbox" id="english" name="language" value="English">
             <label for="english">English</label>
-
             <br>
 
             <input type="checkbox" id="bangla" name="language" value="Bangla">
             <label for="bangla">Bangla</label>
-
             <br>
 
             <input type="checkbox" id="arabic" name="language" value="Arabic">
             <label for="arabic">Arabic</label>
-
             <br>
 
             <input type="checkbox" id="none" name="language" value="None">
             <label for="none">None</label>
+
+            <br>
+            <span id="languageError"></span>
 
         </fieldset>
 
@@ -128,12 +152,17 @@
             <label for="question">Select a Security Question:</label>
             <br><br>
 
-            <select id="question" name="question" size="2" >
+            <select id="question" name="question" size="2">
+               <!-- <option value="">Select a question</option> -->
                 <option value="color">What is your favourite color?</option>
                 <option value="person">Who is your favourite person?</option>
                 <option value="animal">What is your favourite animal?</option>
                 <option value="hobby">What is your favourite hobby?</option>
+                <option value="idol">Who is your favourite idol?</option>
             </select>
+
+            <br>
+            <span id="questionError"></span>
 
             <br><br>
 
@@ -141,77 +170,89 @@
             <br>
 
             <input type="text" id="answer" name="answer"
-                   placeholder="Write your answer here" >
+                   placeholder="Write your answer here">
+            <span id="answerError"></span>
+
         </fieldset>
 
         <br>
-<fieldset>
-    <legend>Documents</legend>
 
-    <table cellpadding="5">
-        <tr>
-            <td>
-                <label for="photo">Profile Picture:</label>
-            </td>
-            <td>
-                <input type="file" id="photo" name="photo" accept="image/*">
-            </td>
-        </tr>
+        <fieldset>
+            <legend>Documents</legend>
 
-        <tr>
-            <td>
-                <label for="document">Identity Document:</label>
-            </td>
-            <td>
-                <input type="file" id="document" name="document">
-            </td>
-        </tr>
-    </table>
-</fieldset>
+            <table cellpadding="5">
+                <tr>
+                    <td>
+                        <label for="photo">Profile Picture:</label>
+                    </td>
+                    <td>
+                        <input type="file" id="photo" name="photo"
+                               accept="image/*">
+                        <span id="photoError"></span>
+                    </td>
+                </tr>
 
-        <br>
-
- <fieldset>
-    <legend>Emergency Contact & Agreement</legend>
-
-    <table cellpadding="5">
-        <tr>
-            <td>
-                <label for="emergency">Emergency Contact Person:</label>
-            </td>
-            <td>
-                <input type="text" id="emergency" name="emergency">
-            </td>
-        </tr>
-
-        <tr>
-            <td>
-                <label for="emergencyphone">Phone:</label>
-            </td>
-            <td>
-                <input type="tel" id="emergencyphone" name="emergencyphone">
-            </td>
-        </tr>
-    </table>
-
-    <br>
-    <hr>
-
-    <input type="checkbox" id="correct" name="correct" >
-    <label for="correct">I confirm all information is correct.</label>
-
-    <br>
-
-    <input type="checkbox" id="terms" name="terms" >
-    <label for="terms">I accept the terms and conditions.</label>
-</fieldset>
+                <tr>
+                    <td>
+                        <label for="document">Identity Document:</label>
+                    </td>
+                    <td>
+                        <input type="file" id="document" name="document">
+                        <span id="documentError"></span>
+                    </td>
+                </tr>
+            </table>
+        </fieldset>
 
         <br>
 
-        <!--<input type="submit" value="Register"> -->
+        <fieldset>
+            <legend>Emergency Contact & Agreement</legend>
+
+            <table cellpadding="5">
+                <tr>
+                    <td>
+                        <label for="emergency">Emergency Contact Person:</label>
+                    </td>
+                    <td>
+                        <input type="text" id="emergency" name="emergency">
+                        <span id="emergencyError"></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <label for="emergencyphone">Phone:</label>
+                    </td>
+                    <td>
+                        <input type="tel" id="emergencyphone"
+                               name="emergencyphone">
+                        <span id="emergencyphoneError"></span>
+                    </td>
+                </tr>
+            </table>
+
+            <br>
+            <hr>
+
+            <input type="checkbox" id="correct" name="correct">
+            <label for="correct">I confirm all information is correct.</label>
+            <span id="correctError"></span>
+
+            <br>
+
+            <input type="checkbox" id="terms" name="terms">
+            <label for="terms">I accept the terms and conditions.</label>
+            <span id="termsError"></span>
+
+        </fieldset>
+
+        <br>
 
         <input type="submit" id="register-button" value="Register">
         <input type="reset" value="Clear Form">
+
+        <p id="successMessage"></p>
 
     </form>
 

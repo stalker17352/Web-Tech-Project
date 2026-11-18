@@ -62,7 +62,7 @@ fieldset {
 
 legend {
     color: #087f5b;
-    font-weight: bold;
+    font-weight:Bold;
     padding: 5px 10px;
 }
 
@@ -458,4 +458,21 @@ input[type="reset"]:hover {
     .user-type-grid {
         grid-template-columns: 1fr;
     }
+}
+
+/* --------------------------------- After JavaScript Validation -------------------------------- */
+
+/* JavaScript validation messages */
+form span {
+    color: red;
+    font-size: 13px;
+    display: block;
+    margin-top: 4px;
+}
+
+/* Successful registration message */
+#successMessage {
+    color: green;
+    font-weight: bold;
+    font-size: 18px;
 }
