@@ -3,7 +3,7 @@
 
 <head>
     <title>Add Users</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="../css/style.css">
 </head>
 
 <body>

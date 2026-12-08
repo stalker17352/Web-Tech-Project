@@ -1,11 +1,10 @@
-
+<?php include "../Control/registration_control.php"; ?>
 <!DOCTYPE html>
 <html>
 
 <head>
     <title>Admin Registration</title>
-    <link rel="stylesheet" href="css/style.css">
-    <script src="Javascript/scriptvalidation.js" defer></script>
+    <link rel="stylesheet" href="../css/style.css">
 </head>
 
 <body>
@@ -260,6 +259,7 @@
 
     <a href="Admin-Dashboard.html">BACK TO ADMIN DASHBOARD</a>
 
+    <script src="Javascript/scriptvalidation.js" defer></script>
 </body>
 
 </html>
