@@ -14,10 +14,10 @@
     </header>
 
     <nav class="navbar">
-        <a href="Admin-Dashboard.html">ADMIN DASHBOARD</a>
-        <a href="Manage-User.html">MANAGE USERS</a>
-        <a href="Add-User.html" class="active">ADD USERS</a>
-        <a href="Admin-Registration.html">ADMIN REGISTRATION</a>
+        <a href="Admin-Dashboard.php">ADMIN DASHBOARD</a>
+        <a href="Manage-User.php">MANAGE USERS</a>
+        <a href="Add-User.php" class="active">ADD USERS</a>
+        <a href="Admin-Registration.php">ADMIN REGISTRATION</a>
     </nav>
 
     <main class="dashboard-container">

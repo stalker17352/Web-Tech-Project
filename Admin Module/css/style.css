@@ -476,3 +476,10 @@ form span {
     font-weight: bold;
     font-size: 18px;
 }
+
+/* --------------------------------- After PHP Validation -------------------------------- */
+
+.error {
+    color: blue;
+    font-size: 13px;
+}
