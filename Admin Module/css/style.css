@@ -479,7 +479,7 @@ form span {
 
 /* --------------------------------- After PHP Validation -------------------------------- */
 
-.error {
+form span.error {
     color: blue;
     font-size: 13px;
 }
