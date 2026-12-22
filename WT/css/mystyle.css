@@ -1,0 +1,297 @@
+/* 1. Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f8f5;
+    color: #26352b;
+    line-height: 1.7;
+}
+
+h1, h2, h3 {
+    color: #176b45;
+}
+
+h2 {
+    margin-bottom: 15px;
+}
+
+p {
+    margin-bottom: 12px;
+}
+
+a {
+    color: #087f5b;
+    text-decoration: none;
+}
+
+a:hover {
+    color: rgb(216, 216, 231);
+}
+
+hr {
+    border: none;
+    height: 1px;
+    background-color: #d4e4d9;
+}
+
+
+/* 2. Header */
+header {
+    background-color: #087f5b;
+    color: white;
+    text-align: center;
+    padding: 30px 20px 20px;
+}
+
+header img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    background-color: white;
+    border-radius: 50%;
+    padding: 5px;
+    margin-bottom: 12px;
+}
+
+header h1 {
+    color: white;
+    font-size: 32px;
+}
+
+header p {
+    color: #e5fff1;
+    font-size: 16px;
+}
+
+
+/* 3. Navigation */
+nav {
+    background-color: #0e4b3a;
+    padding: 14px 10px;
+    margin-top: 20px;
+    border-radius: 8px;
+}
+
+nav a {
+    color: white;
+    display: inline-block;
+    padding: 8px 16px;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+nav a:hover {
+    background-color: white;
+    color: #087f5b;
+}
+
+
+/* 4. Main content */
+main {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+main section {
+    background-color: white;
+    padding: 28px;
+    margin-bottom: 25px;
+    border: 1px solid #e0ebe3;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 70, 40, 0.1);
+}
+
+main section h2 {
+    border-left: 5px solid #159568;
+    padding-left: 12px;
+    font-size: 25px;
+}
+
+main section h3 {
+    margin-top: 15px;
+}
+
+main section p {
+    color: #53645a;
+}
+
+main section ul {
+    padding-left: 25px;
+}
+
+main section li {
+    margin: 8px 0;
+}
+
+
+/* 5. Login / Registration (details) */
+details {
+    background-color: #f0f9f3;
+    border: 1px solid #cce5d4;
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 15px;
+}
+
+summary {
+    color: #087f5b;
+    font-weight: bold;
+}
+
+details ul {
+    padding-left: 25px;
+    margin-top: 12px;
+}
+
+details li a:hover {
+    text-decoration: underline;
+}
+
+
+/* 6. Footer */
+footer {
+    background-color: #064e3b;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    margin-top: 30px;
+}
+
+footer p:first-child {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+footer p:last-child {
+    color: #cce8d8;
+    font-size: 14px;
+}
+
+
+/* 7. Seller registration page */
+body > h2 {
+    max-width: 1100px;
+    margin: 25px auto;
+    padding: 25px;
+    text-align: center;
+    color: white;
+    background-color: #087f5b;
+    border-radius: 80px;
+    font-size: 30px;
+}
+
+form {
+    max-width: 1100px;
+    margin: 0 auto 25px;
+    padding: 25px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 70, 40, 0.1);
+}
+
+fieldset {
+    border: 1px solid #c8ded0;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 22px;
+}
+
+legend {
+    color: #087f5b;
+    font-size: 19px;
+    font-weight: bold;
+    padding: 5px 12px;
+    background-color: #e5f5e9;
+    border-radius: 6px;
+}
+
+form table {
+    width: 100%;
+}
+
+form td {
+    padding: 8px;
+}
+
+
+/* 8. Form inputs */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="tel"],
+select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #cbd9ce;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.3s;
+}
+
+input:focus,
+select:focus {
+    border-color: #159568;
+    outline: 3px solid #cfeee0;
+}
+
+/* 9. Buttons */
+input[type="submit"],
+input[type="reset"] {
+    display: inline-block;
+    padding: 13px 30px;
+    margin: 5px 10px 5px 0;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+input[type="submit"] {
+    background-color: #087f5b;
+    color: white;
+}
+
+input[type="submit"]:hover {
+    background-color: #065f46;
+}
+
+input[type="reset"] {
+    background-color: #e5eae7;
+    color: #34483b;
+}
+
+input[type="reset"]:hover {
+    background-color: #d1dbd4;
+}
+:root{
+    color-scheme:light;
+}
+input,select{
+    background-color: #ffffff;
+    color: #000000;
+}
+
+/* extra: login, profile, search pages */
+.box { max-width: 620px; margin: 30px auto; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,70,40,0.1); }
+.box form { box-shadow: none; padding: 0; }
+.center { text-align: center; }
+.error { color: red; }
+.card { border-top: 1px solid #c8ded0; margin-top: 12px; padding-top: 8px; }
+a:hover { color: #065f46; }
+
+/* seller dashboard */
+.info { width: 100%; border-collapse: collapse; margin: 15px 0 22px; text-align: left; }
+.info th, .info td { border: 1px solid #c8ded0; padding: 9px 12px; }
+.info th { background: #e5f5e9; width: 35%; }
+.items span { display: inline-block; background: #f0f9f3; border: 1px solid #cce5d4; border-radius: 20px; padding: 5px 16px; margin: 6px 3px; }
+.menu { margin-top: 22px; }
+.menu a { display: inline-block; background: #087f5b; color: white; padding: 9px 18px; border-radius: 7px; margin: 4px; font-weight: bold; }
+.menu a:hover { background: #065f46; color: white; }
