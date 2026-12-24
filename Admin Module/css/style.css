@@ -483,3 +483,56 @@ form span.error {
     color: blue;
     font-size: 13px;
 }
+
+/* --------------------------------- add user -------------------------------- */
+/* Add User Form Alignment */
+.add-user-form {
+    max-width: 600px;
+    margin: 25px auto;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.add-user-form label {
+    display: block;
+    margin: 15px 0 7px;
+    font-weight: bold;
+    color: #26352e;
+}
+
+.add-user-form input,
+.add-user-form select,
+.add-user-form textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px;
+    margin-bottom: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.add-user-form textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.add-user-form button {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    background: #087f5b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.add-user-form button:hover {
+    background: #066b4c;
+}

@@ -1,4 +1,6 @@
+
 <?php include "../Control/registration_control.php"; ?>
+
 <!DOCTYPE html>
 <html>
 
@@ -8,6 +10,7 @@
 </head>
 
 <body>
+
     <h1>Admin Registration</h1>
 
     <nav class="navbar">
@@ -16,7 +19,21 @@
         <a href="Add-User.php">ADD USERS</a>
         <a href="Admin-Registration.php" class="active">ADMIN REGISTRATION</a>
     </nav>
+
     <hr>
+
+    <!-- PHP success and database messages -->
+    <?php if (!empty($success)) { ?>
+        <p class="success">
+            <?php echo htmlspecialchars($success); ?>
+        </p>
+    <?php } ?>
+
+    <?php if (!empty($errors["database"])) { ?>
+        <p class="error">
+            <?php echo htmlspecialchars($errors["database"]); ?>
+        </p>
+    <?php } ?>
 
     <form id="registrationForm" action="#" method="post"
           enctype="multipart/form-data" novalidate>
@@ -29,13 +46,13 @@
                     <td><label for="adminid">Admin ID:</label></td>
                     <td>
                         <input type="text" id="adminid" name="adminid">
-                        <span class="error"><?php showError("adminid"); ?></span>
+                        <span id="adminidError" class="error"><?php showError("adminid"); ?></span>
                     </td>
 
                     <td><label for="password">Password:</label></td>
                     <td>
                         <input type="password" id="password" name="password">
-                        <span class="error"><?php showError("password"); ?></span>
+                        <span id="passwordError" class="error"><?php showError("password"); ?></span>
                     </td>
                 </tr>
 
@@ -43,7 +60,7 @@
                     <td><label for="confirm">Confirm Password:</label></td>
                     <td>
                         <input type="password" id="confirm" name="confirm">
-                        <span class="error"><?php showError("confirm"); ?></span>
+                        <span id="confirmError" class="error"><?php showError("confirm"); ?></span>
                     </td>
                 </tr>
             </table>
@@ -59,13 +76,13 @@
                     <td><label for="fullname">Full Name:</label></td>
                     <td>
                         <input type="text" id="fullname" name="fullname">
-                        <span class="error"><?php showError("fullname"); ?></span>
+                        <span id="fullnameError" class="error"><?php showError("fullname"); ?></span>
                     </td>
 
                     <td><label for="email">Email:</label></td>
                     <td>
                         <input type="email" id="email" name="email">
-                        <span class="error"><?php showError("email"); ?></span>
+                        <span id="emailError" class="error"><?php showError("email"); ?></span>
                     </td>
                 </tr>
 
@@ -73,14 +90,14 @@
                     <td><label for="phone">Phone Number:</label></td>
                     <td>
                         <input type="tel" id="phone" name="phone">
-                        <span class="error"><?php showError("phone"); ?></span>
+                        <span id="phoneError" class="error"><?php showError("phone"); ?></span>
                     </td>
 
                     <td><label for="address">Address:</label></td>
                     <td>
                         <textarea id="address" name="address"
                                   rows="2" cols="20"></textarea>
-                        <span class="error"><?php showError("address"); ?></span>
+                        <span id="addressError" class="error"><?php showError("address"); ?></span>
                     </td>
                 </tr>
             </table>
@@ -116,30 +133,30 @@
             <label for="exp3">More than 5 Years</label>
 
             <br>
-            <span class="error"><?php showError("experience"); ?></span>
+            <span id="experienceError" class="error"><?php showError("experience"); ?></span>
 
             <br><br>
 
             <label>Language Expertise:</label>
             <br>
 
-            <input type="checkbox" id="english" name="language" value="English">
+            <input type="checkbox" id="english" name="language[]" value="English">
             <label for="english">English</label>
             <br>
 
-            <input type="checkbox" id="bangla" name="language" value="Bangla">
+            <input type="checkbox" id="bangla" name="language[]" value="Bangla">
             <label for="bangla">Bangla</label>
             <br>
 
-            <input type="checkbox" id="arabic" name="language" value="Arabic">
+            <input type="checkbox" id="arabic" name="language[]" value="Arabic">
             <label for="arabic">Arabic</label>
             <br>
 
-            <input type="checkbox" id="none" name="language" value="None">
+            <input type="checkbox" id="none" name="language[]" value="None">
             <label for="none">None</label>
 
             <br>
-            <span class="error"><?php showError("language"); ?></span>
+            <span id="languageError" class="error"><?php showError("language"); ?></span>
 
         </fieldset>
 
@@ -152,7 +169,7 @@
             <br><br>
 
             <select id="question" name="question" size="2">
-               <!-- <option value="">Select a question</option> -->
+                <option value="">Select a question</option>
                 <option value="color">What is your favourite color?</option>
                 <option value="person">Who is your favourite person?</option>
                 <option value="animal">What is your favourite animal?</option>
@@ -161,7 +178,7 @@
             </select>
 
             <br>
-            <span class="error"><?php showError("question"); ?></span>
+            <span id="questionError" class="error"><?php showError("question"); ?></span>
 
             <br><br>
 
@@ -170,7 +187,7 @@
 
             <input type="text" id="answer" name="answer"
                    placeholder="Write your answer here">
-            <span class="error"><?php showError("answer"); ?></span>
+            <span id="answerError" class="error"><?php showError("answer"); ?></span>
 
         </fieldset>
 
@@ -186,8 +203,8 @@
                     </td>
                     <td>
                         <input type="file" id="photo" name="photo"
-                               accept="image/*">
-                        <span class="error"><?php showError("photo"); ?></span>
+                               accept="image/jpeg,image/png,image/gif">
+                        <span id="photoError" class="error"><?php showError("photo"); ?></span>
                     </td>
                 </tr>
 
@@ -196,8 +213,9 @@
                         <label for="document">Identity Document:</label>
                     </td>
                     <td>
-                        <input type="file" id="document" name="document">
-                        <span class="error"><?php showError("document"); ?></span>
+                        <input type="file" id="document" name="document"
+                               accept=".pdf,.jpg,.jpeg,.png">
+                        <span id="documentError" class="error"><?php showError("document"); ?></span>
                     </td>
                 </tr>
             </table>
@@ -215,7 +233,7 @@
                     </td>
                     <td>
                         <input type="text" id="emergency" name="emergency">
-                        <span class="error"><?php showError("emergency"); ?></span>
+                        <span id="emergencyError" class="error"><?php showError("emergency"); ?></span>
                     </td>
                 </tr>
 
@@ -226,7 +244,7 @@
                     <td>
                         <input type="tel" id="emergencyphone"
                                name="emergencyphone">
-                        <span class="error"><?php showError("emergencyphone"); ?></span>
+                        <span id="emergencyphoneError" class="error"><?php showError("emergencyphone"); ?></span>
                     </td>
                 </tr>
             </table>
@@ -236,13 +254,13 @@
 
             <input type="checkbox" id="correct" name="correct">
             <label for="correct">I confirm all information is correct.</label>
-            <span class="error"><?php showError("correct"); ?></span>
+            <span id="correctError" class="error"><?php showError("correct"); ?></span>
 
             <br>
 
             <input type="checkbox" id="terms" name="terms">
             <label for="terms">I accept the terms and conditions.</label>
-            <span class="error"><?php showError("terms"); ?></span>
+            <span id="termsError" class="error"><?php showError("terms"); ?></span>
 
         </fieldset>
 
@@ -260,6 +278,6 @@
     <a href="Admin-Dashboard.php">BACK TO ADMIN DASHBOARD</a>
 
     <script src="../Javascript/scriptvalidation.js" defer></script>
-</body>
 
+</body>
 </html>

@@ -1,3 +1,6 @@
+
+<?php include "../Control/manage_user_control.php"; ?>
+
 <!DOCTYPE html>
 <html>
 
@@ -14,64 +17,155 @@
     </header>
 
     <nav class="navbar">
-        <a href="Admin-Dashboard.html">ADMIN DASHBOARD</a>
-        <a href="Manage-User.html" class="active">MANAGE USERS</a>
-        <a href="Add-User.html">ADD USERS</a>
-        <a href="Admin-Registration.html">ADMIN REGISTRATION</a>
+        <a href="Admin-Dashboard.php">ADMIN DASHBOARD</a>
+        <a href="Manage-User.php" class="active">MANAGE USERS</a>
+        <a href="Add-User.php">ADD USERS</a>
+        <a href="Admin-Registration.php">ADMIN REGISTRATION</a>
     </nav>
 
     <main class="dashboard-container">
 
         <h2>User List</h2>
+
         <p class="section-description">
-            View the registered users and their account types.
+            View, search and manage registered users.
         </p>
+
+        <!-- Search Users -->
+        <form method="GET" action="" class="add-user-form">
+
+            <label>Search Users</label>
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search by User ID, Name or Email"
+                value="<?php echo htmlspecialchars($search); ?>"
+            >
+
+            <button type="submit">Search</button>
+
+            <a href="Manage-User.php">Clear Search</a>
+
+        </form>
+
+        <!-- Success Message -->
+        <?php if (!empty($success)) { ?>
+
+            <p class="success">
+                <?php echo htmlspecialchars($success); ?>
+            </p>
+
+        <?php } ?>
+
+        <!-- Delete Error Message -->
+        <?php if (!empty($deleteError)) { ?>
+
+            <p class="error">
+                <?php echo htmlspecialchars($deleteError); ?>
+            </p>
+
+        <?php } ?>
 
         <section class="orders-section">
 
-            <div class="table-container">
-                <table class="orders-table">
+            <?php if (!empty($userQueryError)) { ?>
 
-                    <thead>
-                        <tr>
-                            <th>User ID</th>
-                            <th>Name</th>
-                            <th>Email</th>
-                            <th>User Type</th>
-                        </tr>
-                    </thead>
+                <p class="error">
+                    Database Error: <?php echo htmlspecialchars($userQueryError); ?>
+                </p>
 
-                    <tbody>
-                        <tr>
-                            <td>U0001</td>
-                            <td>ZOBAYER</td>
-                            <td>zobayer@gmail.com</td>
-                            <td>
-                                <span class="status-processing">Customer</span>
-                            </td>
-                        </tr>
+            <?php } else { ?>
 
-                        <tr>
-                            <td>U0002</td>
-                            <td>RAHID</td>
-                            <td>rashidr@gmail.com</td>
-                            <td>
-                                <span class="status-shipped">Seller</span>
-                            </td>
-                        </tr>
+                <div class="table-container">
+                    <table class="orders-table">
 
-                        <tr>
-                            <td>U0003</td>
-                            <td>sid</td>
-                            <td>sid@gmail.com</td>
-                            <td>
-                                <span class="status-pending">Manager</span>
-                            </td>
-                        </tr>
-                    </tbody>
+                        <thead>
+                            <tr>
+                                <th>User ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>User Type</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
 
-                </table>
-            </div>
+                        <tbody>
+
+                            <?php if (mysqli_num_rows($users) > 0) { ?>
+
+                                <?php while ($user = mysqli_fetch_assoc($users)) { ?>
+
+                                    <tr>
+
+                                        <td>
+                                            <?php echo htmlspecialchars($user["user_code"]); ?>
+                                        </td>
+
+                                        <td>
+                                            <?php echo htmlspecialchars($user["full_name"]); ?>
+                                        </td>
+
+                                        <td>
+                                            <?php echo htmlspecialchars($user["email"]); ?>
+                                        </td>
+
+                                        <td>
+                                            <?php echo htmlspecialchars($user["role"]); ?>
+                                        </td>
+
+                                        <td>
+                                            <?php echo htmlspecialchars($user["status"]); ?>
+                                        </td>
+
+                                        <!-- Edit and Delete User -->
+                                        <td>
+
+                                            <a href="Edit-User.php?user_id=<?php echo (int) $user["user_id"]; ?>">
+                                                Edit
+                                            </a>
+
+                                            <?php if ($user["role"] != "Admin") { ?>
+
+                                                <form method="POST" action=""
+                                                    onsubmit="return confirm('Are you sure you want to delete this user?');">
+
+                                                    <input type="hidden" name="user_id"
+                                                        value="<?php echo (int) $user["user_id"]; ?>">
+
+                                                    <button type="submit" name="delete_user">
+                                                        Delete
+                                                    </button>
+
+                                                </form>
+
+                                            <?php } else { ?>
+
+                                                <span>Protected</span>
+
+                                            <?php } ?>
+
+                                        </td>
+
+                                    </tr>
+
+                                <?php } ?>
+
+                            <?php } else { ?>
+
+                                <tr>
+                                    <td colspan="6">No users found.</td>
+                                </tr>
+
+                            <?php } ?>
+
+                        </tbody>
+
+                    </table>
+                </div>
+
+            <?php } ?>
 
         </section>
 

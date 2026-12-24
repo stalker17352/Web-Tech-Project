@@ -4,7 +4,7 @@ let form = document.getElementById("registrationForm");
 // Form submission
 form.addEventListener("submit", function(event) {
 
-    event.preventDefault();
+   // event.preventDefault();
 
     // Get input values
     let adminid = document.getElementById("adminid").value.trim();
@@ -26,8 +26,7 @@ form.addEventListener("submit", function(event) {
 
     let experience = document.querySelector('input[name="experience"]:checked');
 
-    let languages = document.querySelectorAll('input[name="language"]:checked');
-
+    let languages = document.querySelectorAll('input[name="language[]"]:checked');
     let correct = document.getElementById("correct").checked;
     let terms = document.getElementById("terms").checked;
 
@@ -215,10 +214,9 @@ form.addEventListener("submit", function(event) {
     }
 
     // Final Submission Result
-    if (isValid) {
-        document.getElementById("successMessage").innerHTML =
-            "Registration Successful!";
-    }
+        if (!isValid) {
+    event.preventDefault();
+}
 
 });
 
